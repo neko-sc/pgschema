@@ -1,0 +1,16 @@
+# Test binaries and coverage output
+*.test
+*.out
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.*
+
+# IDE and OS files
+.idea
+.vscode
+.DS_Store

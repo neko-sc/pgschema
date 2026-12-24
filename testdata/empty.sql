@@ -1,0 +1,1 @@
+-- A new database: only the public schema and its default comment, owner and privileges.

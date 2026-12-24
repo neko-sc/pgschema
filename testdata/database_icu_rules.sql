@@ -1,0 +1,2 @@
+-- database: LOCALE_PROVIDER = icu ICU_LOCALE = 'en' ICU_RULES = '&a < g' LOCALE = 'C.UTF-8'
+-- A database with ICU tailoring rules.

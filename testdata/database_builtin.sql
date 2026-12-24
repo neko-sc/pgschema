@@ -1,0 +1,2 @@
+-- database: LOCALE_PROVIDER = builtin BUILTIN_LOCALE = 'C.UTF-8' LOCALE = 'C.UTF-8'
+-- A database with the builtin locale provider.

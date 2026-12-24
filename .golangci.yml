@@ -1,0 +1,149 @@
+version: "2"
+run:
+  relative-path-mode: gomod
+linters:
+  default: none
+  enable:
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - canonicalheader
+    - copyloopvar
+    - contextcheck
+    - depguard
+    - durationcheck
+    - errcheck
+    - errname
+    - errorlint
+    - exhaustive
+    - exptostd
+    - fatcontext
+    - forbidigo
+    - gocheckcompilerdirectives
+    - gochecknoinits
+    - gochecksumtype
+    - goconst
+    - gocritic
+    - goheader
+    - gomoddirectives
+    - goprintffuncname
+    - gosec
+    - govet
+    - iface
+    - ineffassign
+    - intrange
+    - lll
+    - makezero
+    - mirror
+    - musttag
+    - modernize
+    - nakedret
+    - nestif
+    - nilerr
+    - nilnesserr
+    - noctx
+    - nolintlint
+    - nosprintfhostport
+    - perfsprint
+    - predeclared
+    - reassign
+    - recvcheck
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck
+    - testableexamples
+    - testifylint
+    - tparallel
+    - unconvert
+    - unparam
+    - unused
+    - usestdlibvars
+    - usetesting
+    - misspell
+    - thelper
+    - wastedassign
+    - whitespace
+  settings:
+    depguard:
+      rules:
+        non-test files:
+          files:
+            - '!$test'
+          deny:
+            - pkg: math/rand$
+              desc: Use math/rand/v2 instead, see https://go.dev/blog/randv2
+    errcheck:
+      check-type-assertions: true
+    exhaustive:
+      check:
+        - switch
+        - mapliteral
+      default-signifies-exhaustive: true
+    gochecksumtype:
+      default-signifies-exhaustive: false
+    goconst:
+      exclude-types:
+        - Call
+        - CompositeLit
+    gocritic:
+      settings:
+        captLocal:
+          paramsOnly: false
+        underef:
+          skipRecvDeref: false
+    goheader:
+      template: |-
+        Copyright 2026 Neko Works LLC. All rights reserved.
+        SPDX-License-Identifier: LicenseRef-Proprietary
+    govet:
+      disable:
+        - fieldalignment
+      enable-all: true
+      settings:
+        shadow:
+          strict: false
+    lll:
+      line-length: 200
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+      allow-no-explanation:
+        - lll
+        - nestif
+    perfsprint:
+      strconcat: false
+    reassign:
+      patterns:
+        - .*
+    usetesting:
+      os-temp-dir: true
+    recvcheck:
+      disable-builtin: true
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - bodyclose
+          - errcheck
+          - exhaustive
+          - goconst
+          - gosec
+          - noctx
+          - thelper
+        path: _test\.go
+      - path: (.+)\.go$
+        text: 'shadow: declaration of .err. shadows declaration'
+      - path: (.+)\.go$
+        text: 'shadow: declaration of .ok. shadows declaration'
+issues:
+  max-same-issues: 50
+formatters:
+  enable:
+    - goimports
